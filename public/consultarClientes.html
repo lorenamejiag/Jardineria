@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes - Jardinería CEE</title>
+
+    <!-- Enlace a CSS externo -->
+    <link rel="stylesheet" href="./style/consultarCliente.css">
+</head>
+<body>
+<a href="index.html" class="btn-regresar">Regresar</a>
+    <header>
+        <h1> Listado de Clientes</h1>
+    </header>
+
+    <div class="tabla-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre Cliente</th>
+                    <th>Contacto Nombre</th>
+                    <th>Contacto Apellido</th>
+                    <th>Teléfono</th>
+                    <th>Fax</th>
+                    <th>Dirección 1</th>
+                    <th>Dirección 2</th>
+                    <th>Ciudad</th>
+                    <th>Región</th>
+                    <th>País</th>
+                    <th>Código Postal</th>
+                    <th>Empleado Rep.</th>
+                    <th>Límite Crédito</th>
+                </tr>
+            </thead>
+            <tbody id="tbody-clientes"></tbody>
+        </table>
+    </div>
+
+    <script>
+        async function cargar() {
+            try {
+                const res = await fetch('/api/clientes');
+                const data = await res.json();
+                const tbody = document.getElementById('tbody-clientes');
+                tbody.innerHTML = '';
+
+                if (!Array.isArray(data) || data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="14">No hay registros</td></tr>';
+                    return;
+                }
+
+                data.forEach(c => {
+                    tbody.insertAdjacentHTML('beforeend', `
+                        <tr>
+                            <td>${c.codigo_cliente ?? c.ID ?? ''}</td>
+                            <td>${c.nombre_cliente ?? ''}</td>
+                            <td>${c.nombre_contacto ?? ''}</td>
+                            <td>${c.apellido_contacto ?? ''}</td>
+                            <td>${c.telefono ?? ''}</td>
+                            <td>${c.fax ?? ''}</td>
+                            <td>${c.linea_direccion1 ?? ''}</td>
+                            <td>${c.linea_direccion2 ?? ''}</td>
+                            <td>${c.ciudad ?? ''}</td>
+                            <td>${c.region ?? ''}</td>
+                            <td>${c.pais ?? ''}</td>
+                            <td>${c.codigo_postal ?? ''}</td>
+                            <td>${c.codigo_empleado_rep_ventas ?? ''}</td>
+                            <td class="right">${c.limite_credito ?? ''}</td>
+                        </tr>
+                    `);
+                });
+
+            } catch (err) {
+                console.error(err);
+                document.getElementById('tbody-clientes')
+                    .innerHTML = '<tr><td colspan="14">Error cargando datos</td></tr>';
+            }
+        }
+
+        cargar();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Editar Empleado</title>
+    <link rel="stylesheet" href="./style/createempleado.css">
+</head>
+
+<body>
+
+    <a href="listar_empleados.html" class="btn-regresar">⟵ Regresar</a>
+
+    <div class="card">
+        <h1>Editar Empleado</h1>
+
+        <form id="editForm">
+
+            <div class="grupo">
+                <label>Código Empleado</label>
+                <input type="number" name="codigo_empleado" readonly>
+            </div>
+
+            <div class="grupo">
+                <label>Nombre</label>
+                <input type="text" name="nombre" required>
+            </div>
+
+            <div class="grupo">
+                <label>Apellido 1</label>
+                <input type="text" name="apellido1" required>
+            </div>
+
+            <div class="grupo">
+                <label>Apellido 2</label>
+                <input type="text" name="apellido2">
+            </div>
+
+            <div class="grupo">
+                <label>Extensión</label>
+                <input type="text" name="extension">
+            </div>
+
+            <div class="grupo">
+                <label>Email</label>
+                <input type="email" name="email" required>
+            </div>
+
+            <div class="grupo">
+                <label>Código Oficina</label>
+                <input type="text" name="codigo_oficina" required>
+            </div>
+
+            <div class="grupo">
+                <label>Código Jefe</label>
+                <input type="number" name="codigo_jefe">
+            </div>
+
+            <div class="grupo">
+                <label>Puesto</label>
+                <input type="text" name="puesto" required>
+            </div>
+
+            <button class="btn-guardar" type="submit">Actualizar</button>
+
+        </form>
+
+        <p id="resultado"></p>
+    </div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    const form = document.getElementById("editForm");
+    const resultado = document.getElementById("resultado");
+
+    // 1. Cargar datos del empleado
+    fetch('/api/empleados/' + id)
+        .then(r => r.json())
+        .then(emp => {
+            if (!emp) return alert("Empleado no encontrado");
+
+            for (let key in emp) {
+                const input = document.querySelector(`[name=${key}]`);
+                if (input) input.value = emp[key] ?? "";
+            }
+        });
+
+    // 2. Actualizar empleado
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        let data = Object.fromEntries(new FormData(form).entries());
+        data.codigo_empleado = Number(data.codigo_empleado);
+        data.codigo_jefe = data.codigo_jefe ? Number(data.codigo_jefe) : null;
+
+        try {
+            const res = await fetch('/api/empleados/' + id, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            });
+
+            const out = await res.json();
+            resultado.textContent = out.message || "Actualizado ✔";
+
+        } catch (err) {
+            resultado.textContent = "❌ Error actualizando";
+        }
+    });
+</script>
+
+</body>
+</html>

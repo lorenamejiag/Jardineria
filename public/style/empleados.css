@@ -1,0 +1,109 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 24px;
+    background: #f5f7f4;
+    color: #2c3e2c;
+}
+
+/* Botón regresar */
+.btn-regresar {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #3b7ddd;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    transition: 0.25s;
+}
+.btn-regresar:hover {
+    background: #3b7ddd;
+    transform: translateX(-3px);
+}
+
+h1 {
+    margin-top: 0;
+    color: #13151f;
+    font-size: 28px;
+}
+
+/* Botones principales */
+.acciones {
+    margin-bottom: 15px;
+}
+
+.btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    margin-right: 10px;
+    transition: 0.25s;
+}
+.btn-crear { background: #3b7ddd; }
+.btn-refresh { background: #3b7ddd; }
+
+.btn:hover {
+    transform: scale(1.04);
+}
+
+/* Tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+th, td {
+    border-bottom: 1px solid #e3e3e3;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+th {
+    background: #e8f0e6;
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+/* Acciones */
+.btn-accion {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    color: white;
+    margin-right: 6px;
+}
+
+.editar {
+    background: #3b7ddd;
+}
+.editar:hover {
+    background: #2a64b5;
+}
+
+.eliminar {
+    background: #d9534f;
+}
+.eliminar:hover {
+    background: #b43734;
+}
+
+.nowrap {
+    white-space: nowrap;
+}

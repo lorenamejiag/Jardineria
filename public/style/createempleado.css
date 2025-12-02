@@ -1,0 +1,86 @@
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f6f3;
+    padding: 30px;
+    color: #244024;
+}
+
+.card {
+    max-width: 520px;
+    margin: auto;
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+}
+
+h1 {
+    text-align: center;
+    color: #3b7ddd;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.grupo {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d1d1;
+    border-radius: 6px;
+    transition: border 0.2s;
+}
+
+input:focus {
+    border-color: #4a8f48;
+    outline: none;
+}
+
+.btn-guardar {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #3b7ddd;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.25s;
+}
+
+.btn-guardar:hover {
+    background: #3b7ddd;
+    transform: scale(1.03);
+}
+
+#resultado {
+    margin-top: 15px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.btn-regresar {
+    display: inline-block;
+    text-decoration: none;
+    background: #3b7ddd;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    transition: 0.25s;
+}
+
+.btn-regresar:hover {
+    background: #3b7ddd;
+}

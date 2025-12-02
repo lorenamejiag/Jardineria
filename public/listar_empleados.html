@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Empleados - Jardinería</title>
+  <link rel="stylesheet" href="./style/empleados.css">
+</head>
+<body>
+
+  <a href="index.html" class="btn-regresar">⟵ Regresar</a>
+
+  <h1> Empleados</h1>
+
+  <div class="acciones">
+    <a href="CreateEmpleado.html" class="btn btn-crear">+ Crear empleado</a>
+    <button id="btn-refresh" class="btn btn-refresh">Actualizar</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Código</th>
+        <th>Nombre</th>
+        <th>Apellido 1</th>
+        <th>Apellido 2</th>
+        <th>Extensión</th>
+        <th>Email</th>
+        <th>Oficina</th>
+        <th>Jefe</th>
+        <th>Puesto</th>
+        <th>Estado</th>
+<th class="nowrap">Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="tbody-empleados"></tbody>
+  </table>
+
+  <script>
+    async function cargarEmpleados() {
+      const tbody = document.getElementById('tbody-empleados');
+      tbody.innerHTML = '<tr><td colspan="10">Cargando...</td></tr>';
+
+      try {
+        const res = await fetch('/api/empleados');
+        const data = await res.json();
+
+        if (!Array.isArray(data) || data.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="10">No hay empleados</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = '';
+
+        data.forEach(e => {
+          tbody.insertAdjacentHTML('beforeend', `
+            <tr>
+              <td>${e.codigo_empleado ?? ''}</td>
+              <td>${e.nombre ?? ''}</td>
+              <td>${e.apellido1 ?? ''}</td>
+              <td>${e.apellido2 ?? ''}</td>
+              <td>${e.extension ?? ''}</td>
+              <td>${e.email ?? ''}</td>
+              <td>${e.codigo_oficina ?? ''}</td>
+              <td>${e.codigo_jefe ?? ''}</td>
+              <td>${e.puesto ?? ''}</td>
+              <td>${e.activo ? "Activo" : "Inactivo"}</td>
+              <td class="nowrap">
+                <button class="btn-accion editar" onclick="editar(${e.codigo_empleado})">Editar</button>
+                <button class="btn-accion eliminar" onclick="eliminar(${e.codigo_empleado})">Eliminar</button>
+              </td>
+            </tr>
+          `);
+        });
+
+      } catch (err) {
+        console.error(err);
+        tbody.innerHTML = '<tr><td colspan="10">Error cargando empleados</td></tr>';
+      }
+    }
+
+function editar(id) {
+    window.location.href = 'EditEmpleado.html?id=' + encodeURIComponent(id);
+}
+
+    async function eliminar(id) {
+      if (!confirm('¿Eliminar empleado ' + id + '?')) return;
+
+      try {
+        const res = await fetch('/api/empleados/' + id, { method: 'DELETE' });
+        const data = await res.json();
+
+        if (res.ok) {
+          alert('Empleado eliminado');
+          cargarEmpleados();
+        } else {
+          alert('Error: ' + (data.error || ''));
+        }
+      } catch {
+        alert('Error al eliminar');
+      }
+    }
+
+    document.getElementById('btn-refresh').addEventListener('click', cargarEmpleados);
+    cargarEmpleados();
+  </script>
+
+</body>
+</html>
